@@ -30,6 +30,7 @@ export const COLUMNS = [
 	{ key: 'linolsyra_c18_2', label: 'LA', struct: '18:2', unit: 'g', group: 'Fettsyror (ω6)' },
 	{ key: 'arakidonsyra_c20_4', label: 'AA', struct: '20:4', unit: 'g', group: 'Fettsyror (ω6)' },
 	{ key: 'linolensyra_c18_3', label: 'ALA', struct: '18:3', unit: 'g', group: 'Fettsyror (ω3)' },
+
 	{ key: 'epa_c20_5', label: 'EPA', struct: '20:5', unit: 'g', group: 'Fettsyror (ω3)' },
 	{ key: 'dpa_c22_5', label: 'DPA', struct: '22:5', unit: 'g', group: 'Fettsyror (ω3)' },
 	{ key: 'dha_c22_6', label: 'DHA', struct: '22:6', unit: 'g', group: 'Fettsyror (ω3)' },

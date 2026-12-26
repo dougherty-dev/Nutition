@@ -7,7 +7,7 @@
 import { COLUMNS, BASELINES } from './rdi.js'
 import { Meal, Ingredient } from './models.js'
 
-const GROUPS = ['Mineraler', 'Vitaminer', 'Fettsyror', 'Makro']
+const GROUPS = ['Mineraler', 'Vitaminer', 'Fettsyror (ω6)', 'Fettsyror (ω3)', 'Makro']
 
 const esc = (str) => String(str ?? '')
 	.replace(/&/g, '&amp')
