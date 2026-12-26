@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="sv">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Näringskalkylator">
+	<meta name="author" content="Niklas Dougherty">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon-180x180.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png">
+	<link rel="manifest" href="site.webmanifest">
+	<title>Näringskalkylator</title>
+</head>
+
+<body>
+	<header id="controls">
+		<select id="baseline-select" aria-label="Välj referensgrupp">
+			<option value="male_caucasian">Man (kaukasisk)</option>
+			<option value="female_caucasian">Kvinna (kaukasisk)</option>
+			<option value="male_asian">Man (asiatisk)</option>
+			<option value="female_asian">Kvinna (asiatisk)</option>
+			<option value="child">Barn (7–10 år)</option>
+		</select>
+
+		<select id="target-type-select" aria-label="Välj intagsnivå">
+			<option value="rdi">RDI</option>
+			<option value="avg">Snittbehov</option>
+			<option value="all">Båda</option>
+		</select>
+
+		<select id="view-group-select" aria-label="Välj näringsgrupp">
+			<option value="ALL">Alla</option>
+			<option value="Mineraler">Mineraler</option>
+			<option value="Vitaminer">Vitaminer</option>
+			<option value="Fettsyror">Fettsyror</option>
+			<option value="Makro">Makro</option>
+		</select>
+
+		<button id="add-menu-btn">+ Ny meny</button>
+		<button id="open-custom-food-btn">+ Eget livsmedel</button>
+		<button type="button" id="open-rank-btn">🔍 Hitta näringsrika livsmedel</button>
+		<button id="export-btn">Spara till fil</button>
+		<label>
+			Ladda från fil <input type="file" id="import-input" accept=".json" hidden />
+		</label>
+		<button type="button" id="open-help-btn" class="btn-help" title="Hjälp & instruktioner">❓</button>
+	</header>
+
+	<main id="menus-container"></main>
+
+	<dialog id="custom-food-dialog">
+		<div class="dialog-inner">
+			<div class="dialog-header">
+				<h3>Egna livsmedel &amp; tillskott (per 100 g)</h3>
+				<div class="dialog-header-actions">
+					<button type="button" id="refetch-db-btn"
+						title="Hämta om grunddatabasen från servern (behåller egna livsmedel)">↻ Uppdatera
+						grund-DB</button>
+					<button type="button" id="close-custom-food-x" class="btn-close" title="Stäng">Stäng</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="custom-foods-list" class="custom-foods-list"></div>
+
+		<form id="custom-food-form">
+			<h4 id="custom-form-title">Lägg till nytt</h4>
+			<input type="hidden" name="nr" value="" />
+			<label class="full-width">
+				Namn
+				<input type="text" name="livsmedel" placeholder="t.ex. Vitaminer eller Smör 80%" required />
+			</label>
+			<div id="custom-food-fields" class="nutrient-grid"></div>
+			<div class="dialog-actions">
+				<button type="button" id="reset-custom-form">Rensa formulär</button>
+				<button type="submit" class="btn-add">Spara i databas</button>
+			</div>
+		</form>
+	</dialog>
+
+	<dialog id="help-dialog">
+		<div class="dialog-inner">
+			<div class="dialog-header">
+				<h3>Om näringskalkylatorn</h3>
+				<button type="button" id="close-help-x" class="btn-close" title="Stäng">Stäng</button>
+			</div>
+
+			<div class="help-content">
+				<p>Nutritionsappen hjälper dig att komponera menyer med måltider som ger erforderliga näringsämnen för gpd hälsa.Du kan ha hur många menyer du vill. Varje meny kan ha godtyckligt många måltider.</p>
+				<p>Utgå från någon rätt du gillar, komplettera därefter med ingredienser för att nå grönt i summeringen av näringsämnen (RDI, rekommnderat dagligt intag). Använd knappen i menyn för att hitta livsmedel med någon särskild nutrient, som vitamin D.</p>
+				<h3>Instruktioner & snabbkommandon</h3>
+				<h4>1. Skapa & redigera menyer</h4>
+				<ul>
+					<li><strong>Lägg till livsmedel:</strong> Skriv i <em>"Sök livsmedel…"</em> och välj i listan (du
+						kan
+						söka på flera ord i valfri ordning, t.ex. <code>smör 80</code>).</li>
+					<li><strong>Snabbmatning med tangentbordet:</strong> Välj livsmedel med <kbd>↑</kbd>/<kbd>↓</kbd>
+						och
+						<kbd>Enter</kbd>. Markören hoppar automatiskt till mängden <code>m (g)</code>. Skriv gram och
+						tryck
+						<kbd>Enter</kbd> för att hoppa direkt till nästa livsmedelssökning.
+					</li>
+					<li><strong>Menyer & måltider:</strong> Klicka på meny- eller måltidsnamnet för att byta namn.
+						Använd
+						<strong>⧉</strong> för att duplicera en meny eller måltid.
+					</li>
+				</ul>
+
+				<h4>2. Referensvärden & vyer</h4>
+				<ul>
+					<li><strong>Baslinje & intagsnivå:</strong> Välj kön/profil samt <em>RDI</em>, <em>Snittbehov</em> eller <em>Båda</em>.
+					</li>
+					<li><strong>Lång vs. kompakt vy:</strong> På mindre skärmar kan du växla mellan enskilda
+						näringsgrupper
+						via rullistan eller med <strong>◀ / ▶</strong> i tabellhuvudet.</li>
+					<li><strong>Färgkodning (%):</strong> Grönt betyder att målet är uppnått (≥ 100 %), gult närmar sig
+						(75–99 %) och rött markerar överskott av energi/socker.</li>
+				</ul>
+
+				<h4>3. Kvoter &amp; energifördelning (E%)</h4>
+				<ul>
+					<li><strong>ω6/ω3:</strong> Grön <code>1.0–4.0</code> (ideal), gul <code>&lt; 1.0</code>, orange
+						<code>4.0–10.0</code>, röd <code>&gt; 10.0</code>.
+					</li>
+					<li><strong>Na/K (natrium/kalium):</strong> Grön <code>0.20–0.57</code> (ideal), gul
+						<code>&lt; 0.20</code> eller <code>&gt; 0.57</code>.
+					</li>
+					<li><strong>E%:</strong> Visar energifördelning i procent från protein (P), fett (F) och kolhydrater
+						(K).</li>
+				</ul>
+
+				<h4>4. Egna livsmedel &amp; säkerhetskopiering</h4>
+				<ul>
+					<li><strong>+ Eget livsmedel:</strong> Lägg in egna råvaror eller kosttillskott (anges per 100 g).
+						De
+						sparas lokalt i webbläsarens databas.</li>
+					<li><strong>Spara / Ladda från fil:</strong> Exportera alla menyer som en <code>.json</code>-fil för
+						säkerhetskopiering eller flytt mellan enheter.</li>
+				</ul>
+			</div>
+		</div>
+	</dialog>
+
+	<dialog id="rank-dialog">
+		<div class="dialog-inner">
+			<div class="dialog-header">
+				<h3>Topplista per näringsämne</h3>
+				<button type="button" id="close-rank-x" class="btn-close">Stäng</button>
+			</div>
+
+			<div class="rank-controls">
+				<select id="rank-nutrient-select" aria-label="Välj näringsämne att sortera efter"></select>
+				<select id="rank-basis-select" aria-label="Välj beräkningsgrund">
+					<option value="100g">Per 100 g</option>
+					<option value="100kcal">Per 100 kcal (näringstäthet)</option>
+				</select>
+				<input type="text" id="rank-filter-input" aria-label="Filtrera livsmedel"
+					placeholder="Filtrera namn (valfritt)…" />
+			</div>
+
+			<div class="rank-target-bar">
+				<label for="rank-target-meal">Lägg till i:</label>
+				<select id="rank-target-meal"></select>
+				<input type="number" id="rank-add-grams" aria-label="Mängd i gram" value="100" min="1" step="any" />
+				<span>g</span>
+			</div>
+
+			<div id="rank-results-list" class="rank-results-list"></div>
+		</div>
+	</dialog>
+
+	<script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
