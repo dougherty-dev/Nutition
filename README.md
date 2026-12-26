@@ -10,4 +10,4 @@ Får du i dig vad du behöver? Här är en javascript-app för att enkelt kompon
 
 ![Lighthouse(https://raw.githubusercontent.com/dougherty-dev/Nutition/refs/heads/main/lighthouse.png)
 
-<img src="images/lighthouse.png" alt="Lighthouse" width="500">
+<img src="lighthouse.png" alt="Lighthouse" width="500">
