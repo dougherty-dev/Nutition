@@ -158,42 +158,8 @@ body {
 	min-width: 65px;
 }
 
-[data-group='Mineraler'] {
-	background: var(--grp-mineral);
-	color: var(--text);
-	text-align: left;
-}
-
-[data-group='Vitaminer'] {
-	background: var(--grp-vitamin);
-	color: var(--text);
-	text-align: left;
-}
-
-[data-group='Fettsyror (ω3)'] {
-	background: var(--grp-omega3);
-	color: var(--text);
-	text-align: left;
-}
-
-[data-group='Fettsyror (ω6)'] {
-	background: var(--grp-omega6);
-	color: var(--text);
-	text-align: left;
-}
-
-[data-group='Makro'] {
-	background: var(--grp-macro);
-	color: var(--text);
-	text-align: left;
-}
-
-.row-head [data-group] {
-	text-align: right;
-}
-
 .nutrition-table [type='number'] {
-	width: 68px;
+	width: 64px;
 	background: #0d0d0d;
 	color: var(--text);
 	border: 1px solid #555;
@@ -688,7 +654,40 @@ dialog .full-width input {
 
 .row-head th:nth-child(n + 3),
 .nutrition-table tbody tr:not(.meal-header) td:nth-child(n + 3):not([colspan]) {
-	width: 65px;
-	min-width: 65px;
-	max-width: 65px;
+	width: 50px;
+	min-width: 50px;
+}
+
+th[data-group='Mineraler'] {
+	background: var(--grp-mineral);
+	color: var(--text);
+	text-align: left;
+}
+
+th[data-group='Vitaminer'] {
+	background: var(--grp-vitamin);
+	color: var(--text);
+	text-align: left;
+}
+
+th[data-group='Fettsyror (ω3)'] {
+	background: var(--grp-omega3);
+	color: var(--text);
+	text-align: left;
+}
+
+th[data-group='Fettsyror (ω6)'] {
+	background: var(--grp-omega6);
+	color: var(--text);
+	text-align: left;
+}
+
+th[data-group='Makro'] {
+	background: var(--grp-macro);
+	color: var(--text);
+	text-align: left;
+}
+
+.row-head [data-group] {
+	text-align: right;
 }
