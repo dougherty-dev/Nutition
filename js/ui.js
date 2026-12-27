@@ -34,11 +34,13 @@ export class MenuUI {
 		if (this.state.viewGroup !== 'ALL') {
 			const g = this.state.viewGroup
 			return `
-					<th colspan="${cols.length}" data-group="${g}" class="compact-group-th">
-						<button class="btn-nav" data-action="prev-group" title="Föregående grupp">◀</button>
-						<span>${g}</span>
-						<button class="btn-nav" data-action="next-group" title="Nästa grupp">▶</button>
-					</th>
+			<th colspan="${cols.length}" data-group="${g}">
+				<div class="compact-group-header">
+					<button class="btn-nav" data-action="prev-group" title="Föregående grupp">◀</button>
+					<span>${g}</span>
+					<button class="btn-nav" data-action="next-group" title="Nästa grupp">▶</button>
+				</div>
+			</th>
 		`
 		}
 
@@ -186,18 +188,18 @@ export class MenuUI {
 							${cols.map(c => `<td>${fmt(menu.per100g(c.key, this.state.foodMap))}</td>`).join('')}
 						</tr>
 						<tr class="omega-row">
-							<td colspan="2" class="sticky-col">Kvoter & E%</td>
-							<td colspan="${cols.length}" class="omega-cells">
-							<span class="w6">∑ ω6: ${omega.w6} g</span>
-							<span class="w3">∑ ω3: ${omega.w3} g</span>
-							<span>LA/ALA: ${omega.laAla}</span>
-							<span data-badge-level="${this.getOmegaLevel(omega.rawRatio)}">ω6/ω3: ${omega.ratio}</span>
-							<span class="sep">|</span>
-							<span data-badge-level="${this.getNaKLevel(elec.rawNaK)}">Na/K: ${elec.naK}</span>
-							<span class="sep">|</span>
-							<span class="badge-epct">P: ${ePct.prot}%</span>
-							<span class="badge-epct">F: ${ePct.fat}%</span>
-							<span class="badge-epct">K: ${ePct.carb}%</span>
+							<td colspan="${cols.length + 2}" class="sticky-col omega-cells">
+								<strong>Kvoter & E%:</strong>
+								<span class="w6">∑ ω6: ${omega.w6} g</span>
+								<span class="w3">∑ ω3: ${omega.w3} g</span>
+								<span>LA/ALA: ${omega.laAla}</span>
+								<span data-badge-level="${this.getOmegaLevel(omega.rawRatio)}">ω6/ω3: ${omega.ratio}</span>
+								<span class="sep">|</span>
+								<span data-badge-level="${this.getNaKLevel(elec.rawNaK)}">Na/K: ${elec.naK}</span>
+								<span class="sep">|</span>
+								<span class="badge-epct">P: ${ePct.prot}%</span>
+								<span class="badge-epct">F: ${ePct.fat}%</span>
+								<span class="badge-epct">K: ${ePct.carb}%</span>
 							</td>
 						</tr>
 					</tfoot>
