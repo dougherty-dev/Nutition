@@ -654,8 +654,8 @@ dialog .full-width input {
 
 .row-head th:nth-child(n + 3),
 .nutrition-table tbody tr:not(.meal-header) td:nth-child(n + 3):not([colspan]) {
-	width: 50px;
-	min-width: 50px;
+	width: 40px;
+	min-width: 40px;
 }
 
 th[data-group='Mineraler'] {
