@@ -241,7 +241,7 @@ async function init() {
 	fieldsContainer.innerHTML = COLUMNS.map(c => `
 				<label>
 					<span>${c.label} (${c.unit})</span>
-					<input type="number" name="${c.key}" step="any" min="0" placeholder="0" />
+					<input type="number" name="${c.key}" step="any" min="0" placeholder="0">
 				</label>
 			`).join('')
 

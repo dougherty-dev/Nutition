@@ -90,7 +90,7 @@ export class MenuUI {
 			<div class="menu-title-bar">
 			<button class="btn-del" data-action="delete-menu" title="Ta bort meny">✕</button>
 			<button class="btn-dup" data-action="duplicate-menu" title="Duplicera meny">⧉</button>
-			<input class="menu-title-input" data-action="rename-menu" aria-label="Menynamn" value="${esc(menu.title)}" />
+			<input class="menu-title-input" data-action="rename-menu" aria-label="Menynamn" value="${esc(menu.title)}">
 			</div>
 
 			<div class="table-scroll">
@@ -129,7 +129,7 @@ export class MenuUI {
 					${menu.meals.map(meal => `
 						<tr class="meal-header" data-meal-id="${meal.id}">
 							<td colspan="2" class="sticky-col">
-								<input class="meal-name-input" data-action="rename-meal" aria-label="Måltidsnamn" value="${esc(meal.name)}" />
+								<input class="meal-name-input" data-action="rename-meal" aria-label="Måltidsnamn" value="${esc(meal.name)}">
 								<button class="btn-dup" data-action="duplicate-meal" title="Duplicera måltid">⧉</button>
 								<button class="btn-del" data-action="delete-meal" title="Ta bort måltid">✕</button>
 							</td>
@@ -142,17 +142,17 @@ export class MenuUI {
 								<span>${esc(ing.name)}</span>
 							</td>
 							<td class="sticky-col col-mass">
-								<input type="number" data-action="edit-grams" aria-label="Mängd i gram för ${esc(ing.name)}" value="${ing.grams}" min="0" step="any" />
+								<input type="number" data-action="edit-grams" aria-label="Mängd i gram för ${esc(ing.name)}" value="${ing.grams}" min="0" step="any">
 							</td>
 							${cols.map(c => `<td>${fmt(ing.calc(c.key, this.state.foodMap))}</td>`).join('')}
 						</tr>
 						`).join('')}
 						<tr class="new-ingredient-row" data-meal-id="${meal.id}">
 							<td class="sticky-col col-name">
-								<input type="text" data-action="search-food" aria-label="Sök livsmedel för ${esc(meal.name)}" placeholder="Sök livsmedel…" autocomplete="off" />
+								<input type="text" data-action="search-food" aria-label="Sök livsmedel för ${esc(meal.name)}" placeholder="Sök livsmedel…" autocomplete="off">
 							</td>
 							<td class="sticky-col col-mass">
-								<input type="number" data-action="new-ing-grams" aria-label="Mängd i gram för nytt livsmedel" value="100" min="0" step="any" title="Mängd i gram" />
+								<input type="number" data-action="new-ing-grams" aria-label="Mängd i gram för nytt livsmedel" value="100" min="0" step="any" title="Mängd i gram">
 							</td>
 							<td colspan="${cols.length}" class="hint-cell">Ange mängd (g) och sök livsmedel</td>
 						</tr>
